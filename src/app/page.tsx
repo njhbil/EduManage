@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   CaretRightIcon,
   ChalkboardTeacherIcon,
-  MagnifyingGlassIcon,
   MegaphoneIcon,
   NewspaperIcon,
   NotePencilIcon,
@@ -10,28 +9,18 @@ import {
   UsersThreeIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import CycleExplorer from "@/components/CycleExplorer";
-import HeroPhone from "@/components/HeroPhone";
-import MateriIcon from "@/components/MateriIcon";
+import HeroIndex from "@/components/HeroIndex";
 import TryQuestion from "@/components/TryQuestion";
 import { artikelTerbaru } from "@/content/artikel";
-import { kebijakan } from "@/content/kebijakan";
 import { materi } from "@/content/materi";
 import { perangkat } from "@/content/perangkat";
 import { referensi } from "@/content/referensi";
-import { formatDate } from "@/content/site";
-import { suggestions } from "@/lib/search";
-
-const facts = [
-  { n: materi.length, label: "materi runtut", href: "/materi" },
-  { n: materi.reduce((s, m) => s + m.quiz.length, 0), label: "soal latihan", href: "/materi" },
-  { n: perangkat.length, label: "format administrasi", href: "/perangkat" },
-  { n: kebijakan.length, label: "peraturan dengan sumber resmi", href: "/kebijakan" },
-];
+import { formatDate, site } from "@/content/site";
 
 const audiences = [
-  { Icon: StudentIcon, who: "Mahasiswa", gain: "Ringkasan materi, contoh penerapan, dan referensi yang bisa disalin sitasinya untuk tugas kuliah.", href: "/materi", cta: "Buka materi" },
-  { Icon: ChalkboardTeacherIcon, who: "Pendidik dan tenaga kependidikan", gain: "Format notulen, agenda, laporan, dan inventaris yang tinggal diisi lalu dicetak.", href: "/perangkat", cta: "Isi format" },
-  { Icon: UsersThreeIcon, who: "Masyarakat umum", gain: "Penjelasan sederhana tentang cara lembaga pendidikan dikelola, lengkap dengan kabar kebijakannya.", href: "/artikel", cta: "Baca tulisan" },
+  { Icon: StudentIcon, color: "#0a5ec7", who: "Mahasiswa", gain: "Ringkasan materi, contoh penerapan, dan referensi yang bisa disalin sitasinya untuk tugas kuliah.", href: "/materi", cta: "Buka materi" },
+  { Icon: ChalkboardTeacherIcon, color: "#b25a00", who: "Pendidik dan tenaga kependidikan", gain: "Format notulen, agenda, laporan, dan inventaris yang tinggal diisi lalu dicetak.", href: "/perangkat", cta: "Isi format" },
+  { Icon: UsersThreeIcon, color: "#1b7a47", who: "Masyarakat umum", gain: "Penjelasan sederhana tentang cara lembaga pendidikan dikelola, lengkap dengan kabar kebijakannya.", href: "/artikel", cta: "Baca tulisan" },
 ];
 
 export default function Home() {
@@ -39,73 +28,43 @@ export default function Home() {
 
   return (
     <>
-      <div className="hero-wash">
-        <section className="wrap hero">
-          <div>
-            <h1>
-              <span className="h1-brand">EduManage:</span> Mengenal dan Mengembangkan <span className="mark">Manajemen Pendidikan</span>
-            </h1>
-            <p className="lead">
-              EduManage merangkum materi, artikel, dan referensi dalam satu tempat yang enak dipakai, supaya cara mengelola pendidikan lebih mudah dipahami.
-            </p>
-            <div className="row" style={{ marginTop: 26 }}>
-              <Link href={`/materi/${materi[0].slug}`} className="btn lg">
-                Mulai materi pertama
-              </Link>
-              <Link href="#coba" className="btn ghost lg">
-                Coba satu soal
-              </Link>
-            </div>
-            <form className="hero-search" action="/cari" role="search">
-              <MagnifyingGlassIcon size={20} aria-hidden="true" />
-              <label htmlFor="q" className="sr">
-                Cari materi, artikel, atau referensi
-              </label>
-              <input id="q" name="q" required placeholder="Cari materi atau artikel" />
-              <button className="btn sm" type="submit">
-                Cari
-              </button>
-            </form>
-            <div className="suggest">
-              {suggestions.map((s) => (
-                <Link key={s} className="chip" href={`/cari?q=${encodeURIComponent(s)}`}>
-                  {s}
-                </Link>
-              ))}
-            </div>
+      <section className="wrap hero">
+        <div className="hero-copy">
+          <p className="h1-brand">EduManage</p>
+          <h1>
+            Mengenal dan Mengembangkan{" "}
+            <span className="scribble">
+              Manajemen Pendidikan
+              <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4 12 C 62 5, 150 3, 296 8 M 30 15 C 110 11, 190 11, 262 13" pathLength="1" />
+              </svg>
+            </span>
+          </h1>
+          <p className="lead">Materi, artikel, dan referensi untuk memahami cara mengelola pendidikan. Baca satu topik, lihat contohnya di sekolah, lalu uji pemahamanmu.</p>
+          <div className="row hero-actions">
+            <Link href={`/materi/${materi[0].slug}`} className="btn lg">
+              Mulai materi pertama
+            </Link>
+            <Link href="#coba" className="link">
+              atau coba satu soal dulu
+            </Link>
           </div>
-          <HeroPhone />
-        </section>
-        <ul className="wrap facts">
-          {facts.map((f) => (
-            <li key={f.label}>
-              <Link href={f.href}>
-                <strong>{f.n}</strong>
-                <span>{f.label}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <section className="wrap section" aria-labelledby="h-materi">
-        <div className="section-head center">
-          <h2 id="h-materi">Mau mulai dari topik apa?</h2>
-          <p>Setiap topik berisi ringkasan, penjelasan, contoh di sekolah, dan kuis singkat.</p>
         </div>
-        <ul className="topics">
-          {materi.map((m) => (
-            <li key={m.slug}>
-              <Link href={`/materi/${m.slug}`}>
-                <MateriIcon slug={m.slug} size={58} />
-                <span>
-                  <strong>{m.title}</strong>
-                  <small>{m.objectives[0]}</small>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <HeroIndex />
+        <Link href="/tentang" className="byline">
+          <span aria-hidden="true">
+            {site.team.members.map((name) => (
+              <i key={name}>
+                {name
+                  .split(" ")
+                  .slice(0, 2)
+                  .map((w) => w[0])
+                  .join("")}
+              </i>
+            ))}
+          </span>
+          Disusun {site.team.group}, mahasiswa {site.team.program}
+        </Link>
       </section>
 
       <section className="band section" aria-labelledby="h-siklus">
@@ -137,15 +96,19 @@ export default function Home() {
         <div className="section-head center">
           <h2 id="h-siapa">Dibuat untuk yang ingin belajar dan bekerja lebih rapi</h2>
         </div>
-        <ul className="audience">
-          {audiences.map(({ Icon, who, gain, href, cta }) => (
+        <ul className="group benefits">
+          {audiences.map(({ Icon, color, who, gain, href, cta }) => (
             <li key={who}>
-              <Icon size={40} weight="duotone" aria-hidden="true" />
-              <h3>{who}</h3>
-              <p>{gain}</p>
-              <Link href={href} className="link">
-                {cta}
-              </Link>
+              <span className="app-icon" style={{ width: 52, height: 52, borderRadius: 14, background: color }} aria-hidden="true">
+                <Icon size={28} weight="fill" />
+              </span>
+              <div>
+                <h3>{who}</h3>
+                <p>{gain}</p>
+                <Link href={href} className="link">
+                  {cta}
+                </Link>
+              </div>
             </li>
           ))}
         </ul>

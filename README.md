@@ -6,14 +6,14 @@ Maskotnya Edu, burung hantu kecil bertoga. Berkas gambar ada di `public/`.
 
 ## Fitur
 
-- Beranda dengan penjelajah siklus fungsi manajemen
+- Beranda dengan daftar isi, penjelajah siklus fungsi manajemen, dan soal coba-coba
 - 9 materi dengan tujuan pembelajaran, contoh, pertanyaan evaluasi, kuis, dan progres belajar
 - Artikel dan berita
 - Referensi akademik yang bisa disaring, disimpan, dan disalin sitasinya
 - Kebijakan pendidikan dengan tautan ke sumber resmi
 - Perangkat administrasi yang bisa diisi, dicetak (PDF), atau diunduh untuk Word
 - Glosarium, galeri, pencarian (Ctrl K), kontak dan saran
-- Mode terang dan gelap, tampilan ponsel dan desktop
+- Mode terang dan gelap, dirancang untuk ponsel lebih dulu
 
 ## Menjalankan
 

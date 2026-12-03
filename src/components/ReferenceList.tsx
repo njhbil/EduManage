@@ -29,7 +29,7 @@ export default function ReferenceList() {
             </button>
           ))}
         </div>
-        <label className="field" style={{ flex: "1 1 220px", maxWidth: 340 }}>
+        <label className="field toolbar-search">
           <span className="sr">Cari referensi</span>
           <input className="input" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cari judul atau penulis" />
         </label>

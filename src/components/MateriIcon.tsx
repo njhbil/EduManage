@@ -10,7 +10,7 @@ import {
   TreeStructureIcon,
   UsersThreeIcon,
 } from "@phosphor-icons/react/dist/ssr";
-import { gradien } from "@/content/tema";
+import { warnaMateri } from "@/content/tema";
 
 const icons: Record<string, typeof BooksIcon> = {
   "pengertian-manajemen-pendidikan": CompassIcon,
@@ -27,7 +27,7 @@ const icons: Record<string, typeof BooksIcon> = {
 export default function MateriIcon({ slug, size = 44 }: { slug: string; size?: number }) {
   const Icon = icons[slug] ?? BooksIcon;
   return (
-    <span className="app-icon" style={{ width: size, height: size, borderRadius: size * 0.28, background: gradien(slug) }} aria-hidden="true">
+    <span className="app-icon" style={{ width: size, height: size, borderRadius: size * 0.28, background: warnaMateri[slug] }} aria-hidden="true">
       <Icon size={size * 0.54} weight="fill" />
     </span>
   );
