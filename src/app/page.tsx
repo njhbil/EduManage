@@ -9,13 +9,16 @@ import {
   UsersThreeIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import CycleExplorer from "@/components/CycleExplorer";
-import HeroIndex from "@/components/HeroIndex";
+import EduHero from "@/components/EduHero";
+import ExamCard from "@/components/ExamCard";
+import MateriIcon from "@/components/MateriIcon";
 import TryQuestion from "@/components/TryQuestion";
 import { artikelTerbaru } from "@/content/artikel";
 import { materi } from "@/content/materi";
 import { perangkat } from "@/content/perangkat";
 import { referensi } from "@/content/referensi";
-import { formatDate, site } from "@/content/site";
+import { formatDate } from "@/content/site";
+import { namaPendek } from "@/content/tema";
 
 const audiences = [
   { Icon: StudentIcon, color: "#0a5ec7", who: "Mahasiswa", gain: "Ringkasan materi, contoh penerapan, dan referensi yang bisa disalin sitasinya untuk tugas kuliah.", href: "/materi", cta: "Buka materi" },
@@ -50,21 +53,21 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <HeroIndex />
-        <Link href="/tentang" className="byline">
-          <span aria-hidden="true">
-            {site.team.members.map((name) => (
-              <i key={name}>
-                {name
-                  .split(" ")
-                  .slice(0, 2)
-                  .map((w) => w[0])
-                  .join("")}
-              </i>
-            ))}
-          </span>
-          Disusun {site.team.group}, mahasiswa {site.team.program}
-        </Link>
+        <EduHero />
+      </section>
+
+      <section className="wrap apps-wrap" aria-labelledby="h-materi">
+        <h2 id="h-materi">Pilih topik</h2>
+        <ul className="apps">
+          {materi.map((m) => (
+            <li key={m.slug}>
+              <Link href={`/materi/${m.slug}`} aria-label={m.title}>
+                <MateriIcon slug={m.slug} size={64} />
+                <span>{namaPendek[m.slug]}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="band section" aria-labelledby="h-siklus">
@@ -91,6 +94,10 @@ export default function Home() {
         </div>
         <TryQuestion />
       </section>
+
+      <div className="wrap">
+        <ExamCard />
+      </div>
 
       <section className="wrap section" aria-labelledby="h-siapa">
         <div className="section-head center">

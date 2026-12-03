@@ -20,6 +20,7 @@ export const site = {
 
 export const mainNav = [
   { href: "/materi", label: "Materi" },
+  { href: "/ujian", label: "Ujian" },
   { href: "/artikel", label: "Artikel" },
   { href: "/referensi", label: "Referensi" },
   { href: "/kebijakan", label: "Kebijakan" },

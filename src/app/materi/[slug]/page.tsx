@@ -28,7 +28,7 @@ const toc = [
   ["tujuan", "Tujuan pembelajaran"],
   ["contoh", "Contoh penerapan"],
   ["evaluasi", "Pertanyaan evaluasi"],
-  ["kuis", "Kuis singkat"],
+  ["kuis", "Kuis 5 soal"],
   ["bacaan", "Bacaan lanjutan"],
 ];
 
@@ -96,7 +96,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               </details>
             ))}
           </div>
-          <h2 id="kuis">Kuis singkat</h2>
+          <h2 id="kuis">Kuis {m.quiz.length} soal</h2>
           <Quiz key={m.slug} slug={m.slug} items={m.quiz} />
           <h2 id="bacaan">Bacaan lanjutan</h2>
           <ul>

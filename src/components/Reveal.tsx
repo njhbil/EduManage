@@ -10,6 +10,7 @@ const targets = [
   ".tools > li",
   ".split > *",
   ".closing",
+  ".exam-card",
   ".cols > li",
   ".narrow > .panel",
 ].join(",");

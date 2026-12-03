@@ -7,7 +7,8 @@ Maskotnya Edu, burung hantu kecil bertoga. Berkas gambar ada di `public/`.
 ## Fitur
 
 - Beranda dengan daftar isi, penjelajah siklus fungsi manajemen, dan soal coba-coba
-- 9 materi dengan tujuan pembelajaran, contoh, pertanyaan evaluasi, kuis, dan progres belajar
+- 9 materi dengan tujuan pembelajaran, contoh, pertanyaan evaluasi, kuis 5 soal, dan progres belajar
+- Ujian akhir: 18 soal acak dari semua materi, dengan nilai per topik dan pembahasan
 - Artikel dan berita
 - Referensi akademik yang bisa disaring, disimpan, dan disalin sitasinya
 - Kebijakan pendidikan dengan tautan ke sumber resmi

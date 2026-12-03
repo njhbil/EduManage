@@ -1,0 +1,16 @@
+import type { Metadata } from "next";
+import Exam from "@/components/Exam";
+import PageHead from "@/components/PageHead";
+
+export const metadata: Metadata = { title: "Ujian Akhir", description: "Soal acak dari seluruh materi manajemen pendidikan, dengan nilai per topik dan pembahasan." };
+
+export default function Page() {
+  return (
+    <>
+      <PageHead title="Ujian Akhir">Uji pemahamanmu dari semua materi. Nilainya hanya tersimpan di perangkat ini.</PageHead>
+      <div className="wrap" style={{ maxWidth: 720 }}>
+        <Exam />
+      </div>
+    </>
+  );
+}

@@ -12,7 +12,7 @@ export default function Page() {
         <p>Kamu tidak perlu mendaftar untuk membaca materi atau memakai perangkat administrasi.</p>
         <h2>Disimpan di perangkatmu</h2>
         <p>
-          Progres belajar, referensi yang disimpan, pilihan tema, dan isian dokumen disimpan di penyimpanan browser. Data itu tidak dikirim ke pengelola.
+          Progres belajar, nilai terbaik ujian, referensi yang disimpan, pilihan tema, dan isian dokumen disimpan di penyimpanan browser. Data itu tidak dikirim ke pengelola.
           Menghapus data browser akan menghapusnya.
         </p>
         <p>Jika memakai komputer bersama, kosongkan isian dokumen setelah selesai.</p>

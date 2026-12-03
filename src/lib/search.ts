@@ -16,6 +16,7 @@ const make = (type: string, title: string, text: string, href: string, extra = "
 });
 
 export const index: Hit[] = [
+  make("Latihan", "Ujian Akhir", "Soal acak dari seluruh materi manajemen pendidikan.", "/ujian", "kuis tes evaluasi nilai"),
   ...materi.map((m) =>
     make(
       "Materi",

@@ -14,7 +14,7 @@ export default function Footer() {
             </span>
           </p>
           <p className="muted" style={{ maxWidth: "46ch" }}>
-            {site.description} Disusun oleh {site.team.group}, {site.team.program}.
+            {site.description}
           </p>
         </div>
         <nav aria-label="Peta situs">

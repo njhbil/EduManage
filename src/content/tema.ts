@@ -11,3 +11,16 @@ export const warnaMateri: Record<string, string> = {
   "pengelolaan-keuangan": "#8a6d00",
   "evaluasi-dan-mutu": "#8a3fb8",
 };
+
+// Label pendek untuk kisi ikon di beranda, seperti nama aplikasi di layar ponsel.
+export const namaPendek: Record<string, string> = {
+  "pengertian-manajemen-pendidikan": "Pengertian",
+  "perencanaan-pendidikan": "Perencanaan",
+  pengorganisasian: "Organisasi",
+  "kepemimpinan-pendidikan": "Kepemimpinan",
+  "pengelolaan-sdm": "SDM",
+  "manajemen-peserta-didik": "Peserta Didik",
+  "sarana-prasarana": "Sarpras",
+  "pengelolaan-keuangan": "Keuangan",
+  "evaluasi-dan-mutu": "Mutu",
+};

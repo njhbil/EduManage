@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CheckCircleIcon, CircleIcon, XCircleIcon } from "@phosphor-icons/react/dist/ssr";
 import { materi } from "@/content/materi";
+import { Edu, Pilihan, putar } from "./soal";
 
-const pool = materi.map((m) => ({ ...m.quiz[0], slug: m.slug, topic: m.title }));
+const pool = materi.map((m) => ({ ...putar(m.quiz[0]), slug: m.slug, topic: m.title }));
 
 export default function TryQuestion() {
   const [index, setIndex] = useState(0);
@@ -14,26 +14,14 @@ export default function TryQuestion() {
   const right = picked === q.answer;
 
   return (
-    <div className="panel stack try-card">
-      <p className="muted small">Topik: {q.topic}</p>
-      <h3 style={{ fontSize: "1.2rem", lineHeight: 1.35 }}>{q.q}</h3>
-      {q.options.map((option, j) => {
-        const state = picked === null ? "" : j === q.answer ? " right" : picked === j ? " wrong" : "";
-        const Icon = state === " right" ? CheckCircleIcon : state === " wrong" ? XCircleIcon : CircleIcon;
-        return (
-          <button key={`${index}-${option}`} type="button" className={`option${state}`} disabled={picked !== null} onClick={() => setPicked(j)}>
-            <Icon size={20} weight={state ? "fill" : "regular"} aria-hidden="true" style={{ flex: "none" }} />
-            {option}
-          </button>
-        );
-      })}
+    <div className="panel stack try-card quiz">
+      <Edu mood={picked === null ? "biasa" : right ? "senang" : "sedih"}>{picked === null ? `Topik ${q.topic}. Menurutmu yang mana?` : right ? "Yey, tepat!" : "Hampir. Cek penjelasannya, ya."}</Edu>
+      <h3 className="question">{q.q}</h3>
+      <Pilihan item={q} picked={picked} reveal={picked !== null} onPick={setPicked} />
       <div aria-live="polite" className="stack">
         {picked !== null && (
           <>
-            <p className={`notice ${right ? "good" : "bad"}`}>
-              <strong>{right ? "Tepat sekali. " : "Hampir. "}</strong>
-              {q.why}
-            </p>
+            <p className={`notice ${right ? "good" : "bad"}`}>{q.why}</p>
             <div className="row">
               <Link href={`/materi/${q.slug}`} className="btn sm">
                 Pelajari topik ini
