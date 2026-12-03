@@ -1,4 +1,6 @@
-export const glosarium: { term: string; meaning: string }[] = [
+import { tampil } from "./site";
+
+const semuaGlosarium: { term: string; meaning: string }[] = [
   { term: "Administrasi pendidikan", meaning: "Pengurusan tata usaha dan kerja sama dalam penyelenggaraan pendidikan, termasuk pencatatan dan pelaporan." },
   { term: "Akuntabilitas", meaning: "Kewajiban mempertanggungjawabkan keputusan, kinerja, dan penggunaan sumber daya." },
   { term: "Akreditasi", meaning: "Penilaian kelayakan program atau satuan pendidikan berdasarkan kriteria tertentu." },
@@ -16,3 +18,5 @@ export const glosarium: { term: string; meaning: string }[] = [
   { term: "Tenaga kependidikan", meaning: "Anggota masyarakat yang mengabdikan diri dan diangkat untuk menunjang penyelenggaraan pendidikan." },
   { term: "Transparansi", meaning: "Keterbukaan informasi mengenai proses dan penggunaan sumber daya kepada pihak yang berhak." },
 ];
+
+export const glosarium: { term: string; meaning: string }[] = tampil.glosarium ? semuaGlosarium : [];

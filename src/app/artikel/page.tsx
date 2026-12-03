@@ -1,3 +1,5 @@
+import BelumAda from "@/components/BelumAda";
+import { tampil } from "@/content/site";
 import type { Metadata } from "next";
 import ArticleList from "@/components/ArticleList";
 import PageHead from "@/components/PageHead";
@@ -9,7 +11,7 @@ export default function Page() {
     <>
       <PageHead title="Artikel dan Berita">Tulisan dan kabar seputar dunia pendidikan dan cara mengelola lembaga pendidikan.</PageHead>
       <div className="wrap" style={{ maxWidth: 860 }}>
-        <ArticleList />
+        {tampil.artikel ? <ArticleList /> : <BelumAda apa="Artikel" />}
       </div>
     </>
   );

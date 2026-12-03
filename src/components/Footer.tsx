@@ -21,7 +21,7 @@ export default function Footer() {
               </Link>
             ))}
         </nav>
-        <nav aria-label="Kategori populer">
+        <nav aria-label="Kategori populer" hidden={!materi.length}>
           <strong>KATEGORI POPULER</strong>
           {materi
             .filter((m) => populer.includes(m.slug))

@@ -1,3 +1,5 @@
+import BelumAda from "@/components/BelumAda";
+import { tampil } from "@/content/site";
 import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
 import ReferenceList from "@/components/ReferenceList";
@@ -11,7 +13,7 @@ export default function Page() {
         Buku, jurnal, dan portal bacaan tentang manajemen pendidikan. Sesuaikan sitasi yang disalin dengan gaya penulisan yang diminta dosen.
       </PageHead>
       <div className="wrap">
-        <ReferenceList />
+        {tampil.referensi ? <ReferenceList /> : <BelumAda apa="Daftar referensi" />}
       </div>
     </>
   );

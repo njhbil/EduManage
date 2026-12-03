@@ -1,3 +1,5 @@
+import { tampil } from "./site";
+
 export type Artikel = {
   slug: string;
   kind: "Artikel" | "Berita";
@@ -13,7 +15,7 @@ export type Artikel = {
 
 const author = "Tim EduManage";
 
-export const artikel: Artikel[] = [
+const semuaArtikel: Artikel[] = [
   {
     slug: "teknologi-informasi-dalam-manajemen-pendidikan",
     kind: "Artikel",
@@ -181,4 +183,5 @@ export const artikel: Artikel[] = [
   },
 ];
 
+export const artikel: Artikel[] = tampil.artikel ? semuaArtikel : [];
 export const artikelTerbaru = [...artikel].sort((a, b) => b.date.localeCompare(a.date));

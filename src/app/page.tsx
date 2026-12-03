@@ -1,8 +1,9 @@
+import BelumAda from "@/components/BelumAda";
 import Link from "next/link";
 import { BooksIcon, BookOpenTextIcon, EnvelopeSimpleIcon, ImagesIcon, ListChecksIcon, MagnifyingGlassIcon, NewspaperIcon, NotePencilIcon, ScalesIcon } from "@phosphor-icons/react/dist/ssr";
 import { artikelTerbaru } from "@/content/artikel";
 import { materi } from "@/content/materi";
-import { formatDate, site } from "@/content/site";
+import { formatDate, site, tampil } from "@/content/site";
 import { suggestions } from "@/lib/search";
 
 const fitur = [
@@ -50,7 +51,7 @@ export default function Home() {
               Cari Sekarang
             </button>
           </form>
-          <p className="suggest">
+          <p className="suggest" hidden={!tampil.materi}>
             {suggestions.map((s) => (
               <Link key={s} href={`/cari?q=${encodeURIComponent(s)}`} className="gold">
                 {s}
@@ -81,35 +82,43 @@ export default function Home() {
         <h2 id="h-pilihan" className="title">
           Materi Pilihan
         </h2>
-        <ul className="grid3">
-          {materi
-            .filter((m) => pilihan.includes(m.slug))
-            .map((m) => (
-              <li key={m.slug} className="box">
-                <h3>{m.title}</h3>
-                <p>{m.summary}</p>
-                <Link href={`/materi/${m.slug}`} className="btn sm">
-                  Pelajari
-                </Link>
-              </li>
-            ))}
-        </ul>
+        {tampil.materi ? (
+          <ul className="grid3">
+            {materi
+              .filter((m) => pilihan.includes(m.slug))
+              .map((m) => (
+                <li key={m.slug} className="box">
+                  <h3>{m.title}</h3>
+                  <p>{m.summary}</p>
+                  <Link href={`/materi/${m.slug}`} className="btn sm">
+                    Pelajari
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        ) : (
+          <BelumAda apa="Materi pilihan" />
+        )}
       </section>
 
       <section className="wrap section" aria-labelledby="h-artikel">
         <h2 id="h-artikel">Artikel Terbaru</h2>
-        <ul className="grid3">
-          {artikelTerbaru.slice(0, 3).map((a) => (
-            <li key={a.slug} className="box">
-              <small>{formatDate(a.date)}</small>
-              <h3>{a.title}</h3>
-              <p>{a.excerpt}</p>
-              <Link href={`/artikel/${a.slug}`} className="gold">
-                Baca Selengkapnya
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {tampil.artikel ? (
+          <ul className="grid3">
+            {artikelTerbaru.slice(0, 3).map((a) => (
+              <li key={a.slug} className="box">
+                <small>{formatDate(a.date)}</small>
+                <h3>{a.title}</h3>
+                <p>{a.excerpt}</p>
+                <Link href={`/artikel/${a.slug}`} className="gold">
+                  Baca Selengkapnya
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <BelumAda apa="Artikel" />
+        )}
       </section>
     </>
   );

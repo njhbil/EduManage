@@ -1,3 +1,5 @@
+import BelumAda from "@/components/BelumAda";
+import { tampil } from "@/content/site";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Glossary from "@/components/Glossary";
@@ -10,9 +12,13 @@ export default function Page() {
     <>
       <PageHead title="Glosarium">Penjelasan singkat istilah yang sering muncul saat mempelajari manajemen pendidikan.</PageHead>
       <div className="narrow">
-        <Suspense fallback={<p className="muted">Memuat istilah...</p>}>
+        {tampil.glosarium ? (
+          <Suspense fallback={<p className="muted">Memuat istilah...</p>}>
           <Glossary />
         </Suspense>
+        ) : (
+          <BelumAda apa="Glosarium" />
+        )}
       </div>
     </>
   );

@@ -1,3 +1,5 @@
+import BelumAda from "@/components/BelumAda";
+import { tampil } from "@/content/site";
 import type { Metadata } from "next";
 import Exam from "@/components/Exam";
 import PageHead from "@/components/PageHead";
@@ -9,7 +11,7 @@ export default function Page() {
     <>
       <PageHead title="Latihan Kuis">Uji pemahamanmu dari semua materi. Nilainya hanya tersimpan di perangkat ini.</PageHead>
       <div className="wrap" style={{ maxWidth: 720 }}>
-        <Exam />
+        {tampil.materi ? <Exam /> : <BelumAda apa="Latihan kuis" />}
       </div>
     </>
   );

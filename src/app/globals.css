@@ -189,6 +189,7 @@ dl.terms dd { color: var(--muted); }
 /* footer */
 .footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 40px 0 120px; font-size: 0.9rem; }
 .footer-grid { display: grid; gap: 24px; }
+[hidden] { display: none !important; }
 .footer nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .footer nav a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
 .footer nav a:hover { color: var(--primary); }

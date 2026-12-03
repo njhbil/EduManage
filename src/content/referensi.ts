@@ -1,3 +1,5 @@
+import { tampil } from "./site";
+
 export type Referensi = {
   id: string;
   type: "Buku" | "Jurnal" | "Portal";
@@ -10,7 +12,7 @@ export type Referensi = {
   openAccess: boolean;
 };
 
-export const referensi: Referensi[] = [
+const semuaReferensi: Referensi[] = [
   {
     id: "usman-manajemen",
     type: "Buku",
@@ -108,6 +110,7 @@ export const referensi: Referensi[] = [
   },
 ];
 
+export const referensi: Referensi[] = tampil.referensi ? semuaReferensi : [];
 export function sitasi(r: Referensi) {
   const year = r.year ?? "t.t.";
   const publisher = r.publisher ? ` ${r.publisher}.` : "";

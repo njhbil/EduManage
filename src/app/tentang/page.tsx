@@ -1,7 +1,8 @@
+import BelumAda from "@/components/BelumAda";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/PageHead";
-import { site } from "@/content/site";
+import { tampil, site } from "@/content/site";
 
 export const metadata: Metadata = { title: "Tentang Kami", description: "Siapa di balik EduManage, tujuan, visi, dan misinya." };
 
@@ -17,6 +18,16 @@ const missions = ["Menghadirkan informasi yang relevan.", "Menyusun materi secar
 
 export default function Page() {
   const t = site.team;
+  if (!tampil.tentang) {
+    return (
+      <>
+        <PageHead title="Tentang Kami" />
+        <div className="narrow">
+          <BelumAda apa="Profil EduManage" />
+        </div>
+      </>
+    );
+  }
   return (
     <>
       <PageHead title="Tentang Kami">

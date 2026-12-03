@@ -1,3 +1,5 @@
+import { tampil } from "./site";
+
 export type Field = { id: string; label: string; long?: boolean; type?: "date" | "text" };
 
 export type Perangkat = {
@@ -9,7 +11,7 @@ export type Perangkat = {
   table: { title: string; columns: string[]; rows: string[][] };
 };
 
-export const perangkat: Perangkat[] = [
+const semuaPerangkat: Perangkat[] = [
   {
     slug: "notulen-rapat",
     title: "Format Notulen Rapat",
@@ -121,3 +123,5 @@ export const perangkat: Perangkat[] = [
     },
   },
 ];
+
+export const perangkat: Perangkat[] = tampil.perangkat ? semuaPerangkat : [];

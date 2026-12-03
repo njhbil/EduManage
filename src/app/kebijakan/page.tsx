@@ -1,8 +1,9 @@
+import BelumAda from "@/components/BelumAda";
 import type { Metadata } from "next";
 import { ArrowSquareOutIcon } from "@phosphor-icons/react/dist/ssr";
 import PageHead from "@/components/PageHead";
 import { checkedAt, kebijakan } from "@/content/kebijakan";
-import { formatDate } from "@/content/site";
+import { formatDate, tampil } from "@/content/site";
 
 export const metadata: Metadata = { title: "Kebijakan Pendidikan", description: "Rangkuman peraturan pendidikan disertai tautan ke sumber resmi." };
 
@@ -13,7 +14,11 @@ export default function Page() {
         Rangkuman peraturan yang berkaitan dengan pengelolaan lembaga pendidikan, disertai rujukan ke sumber resminya.
       </PageHead>
       <div className="narrow stack">
-        <p className="notice">Terakhir diperiksa {formatDate(checkedAt)}. Status peraturan bisa berubah, jadi buka naskah resmi sebelum mengutip pasal.</p>
+        {tampil.kebijakan ? (
+          <p className="notice">Terakhir diperiksa {formatDate(checkedAt)}. Status peraturan bisa berubah, jadi buka naskah resmi sebelum mengutip pasal.</p>
+        ) : (
+          <BelumAda apa="Rangkuman kebijakan" />
+        )}
         {kebijakan.map((k) => (
           <article key={k.id} id={k.id} className="panel stack" style={{ scrollMarginTop: 90, gap: 10 }}>
             <div className="row">

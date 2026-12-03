@@ -1,3 +1,15 @@
+// Sakelar isi. Isinya tetap tersimpan di src/content, hanya disembunyikan.
+// Ubah false menjadi true pada bagian yang sudah siap ditampilkan.
+export const tampil: Record<"materi" | "artikel" | "referensi" | "kebijakan" | "perangkat" | "glosarium" | "tentang", boolean> = {
+  materi: false, // termasuk kuis tiap materi dan latihan kuis
+  artikel: false,
+  referensi: false,
+  kebijakan: false,
+  perangkat: false,
+  glosarium: false,
+  tentang: false,
+};
+
 export const site = {
   name: "EduManage",
   title: "EduManage: Mengenal dan Mengembangkan Manajemen Pendidikan",

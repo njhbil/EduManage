@@ -1,3 +1,5 @@
+import { tampil } from "@/content/site";
+import BelumAda from "@/components/BelumAda";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CaretRightIcon, NotePencilIcon } from "@phosphor-icons/react/dist/ssr";
@@ -11,7 +13,8 @@ export default function Page() {
     <>
       <PageHead title="Perangkat Administrasi">Contoh format yang bisa diisi, dicetak, atau diunduh. Sesuaikan dengan aturan di lembaga masing-masing.</PageHead>
       <div className="wrap" style={{ maxWidth: 800 }}>
-        <ul className="group">
+        {!tampil.perangkat && <BelumAda apa="Perangkat administrasi" />}
+        <ul className="group" hidden={!tampil.perangkat}>
           {perangkat.map((p) => (
             <li key={p.slug}>
               <Link href={`/perangkat/${p.slug}`} className="item">

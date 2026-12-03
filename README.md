@@ -25,6 +25,8 @@ Buka http://localhost:3000. Untuk versi produksi: `npm run build` lalu `npm star
 
 ## Mengubah isi
 
+Sebagian isi masih disembunyikan. Tampilkan per bagian lewat `tampil` di `src/content/site.ts` (ubah `false` menjadi `true`).
+
 Semua konten ada di `src/content/`. Foto galeri ditaruh di `public/galeri/` lalu didaftarkan di `src/content/galeri.ts`.
 
 ## Pengaturan (opsional)

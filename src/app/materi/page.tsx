@@ -1,3 +1,5 @@
+import BelumAda from "@/components/BelumAda";
+import { tampil } from "@/content/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import MateriList from "@/components/MateriList";
@@ -10,6 +12,8 @@ export default function Page() {
     <>
       <PageHead title="Materi Manajemen Pendidikan">Mulai dari konsep dasar, lalu lanjutkan ke bidang kajiannya. Urutannya disusun agar mudah diikuti.</PageHead>
       <div className="wrap">
+        {tampil.materi ? (
+          <>
         <MateriList />
         <p style={{ marginTop: 20 }}>
           <Link href="/ujian" className="btn">
@@ -23,6 +27,10 @@ export default function Page() {
           </Link>
           .
         </p>
+          </>
+        ) : (
+          <BelumAda apa="Materi" />
+        )}
       </div>
     </>
   );

@@ -1,3 +1,5 @@
+import { tampil } from "./site";
+
 export type Materi = {
   slug: string;
   title: string;
@@ -10,7 +12,7 @@ export type Materi = {
   reading: string[];
 };
 
-export const materi: Materi[] = [
+const semuaMateri: Materi[] = [
   {
     slug: "pengertian-manajemen-pendidikan",
     title: "Pengertian dan Ruang Lingkup",
@@ -780,3 +782,5 @@ export const siklus = [
     slug: "evaluasi-dan-mutu",
   },
 ];
+
+export const materi: Materi[] = tampil.materi ? semuaMateri : [];

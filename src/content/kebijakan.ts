@@ -1,3 +1,5 @@
+import { tampil } from "./site";
+
 export type Kebijakan = {
   id: string;
   level: "Undang-Undang" | "Peraturan Pemerintah" | "Peraturan Menteri";
@@ -13,7 +15,7 @@ export type Kebijakan = {
 
 export const checkedAt = "2026-12-03";
 
-export const kebijakan: Kebijakan[] = [
+const semuaKebijakan: Kebijakan[] = [
   {
     id: "permendikdasmen-26",
     level: "Peraturan Menteri",
@@ -108,3 +110,5 @@ export const kebijakan: Kebijakan[] = [
     url: "https://peraturan.bpk.go.id/Details/43920/uu-no-20-tahun-2003",
   },
 ];
+
+export const kebijakan: Kebijakan[] = tampil.kebijakan ? semuaKebijakan : [];
