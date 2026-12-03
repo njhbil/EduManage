@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
-  BooksIcon,
   CaretRightIcon,
   GraduationCapIcon,
   HouseIcon,
@@ -79,10 +78,11 @@ export default function Header() {
       <header className="header">
         <div className="wrap header-row">
           <Link href="/" className="brand">
-            <span className="brand-mark" aria-hidden="true">
-              <BooksIcon size={18} weight="fill" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.svg" alt="" width={36} height={36} />
+            <span>
+              Edu<b>Manage</b>
             </span>
-            EduManage
           </Link>
           <nav className="nav" aria-label="Menu utama">
             {mainNav.map((n) => (

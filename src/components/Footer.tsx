@@ -6,7 +6,13 @@ export default function Footer() {
     <footer className="footer">
       <div className="wrap footer-grid">
         <div>
-          <p className="brand">EduManage</p>
+          <p className="brand">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.svg" alt="" width={36} height={36} />
+            <span>
+              Edu<b>Manage</b>
+            </span>
+          </p>
           <p className="muted" style={{ maxWidth: "46ch" }}>
             {site.description} Disusun oleh {site.team.group}, {site.team.program}.
           </p>

@@ -39,6 +39,8 @@ export default function Gallery() {
         </ul>
       ) : (
         <div className="empty">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/maskot-kepala.svg" alt="" width={120} height={114} style={{ margin: "0 auto 12px" }} />
           <strong>Belum ada foto {filter === "Semua" ? "kegiatan" : filter.toLowerCase()}</strong>
           Foto akan tampil di sini setelah dokumentasi tersedia dan izin publikasinya diperoleh.
         </div>

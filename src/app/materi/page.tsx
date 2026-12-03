@@ -10,7 +10,7 @@ export default function Page() {
     <>
       <PageHead title="Materi Manajemen Pendidikan">Mulai dari konsep dasar, lalu lanjutkan ke bidang kajiannya. Urutannya disusun agar mudah diikuti.</PageHead>
       <div className="wrap" style={{ maxWidth: 800 }}>
-        <MateriList progress />
+        <MateriList />
         <p className="muted" style={{ marginTop: 20 }}>
           Bertemu istilah baru?{" "}
           <Link href="/glosarium" className="link">

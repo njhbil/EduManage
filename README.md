@@ -2,6 +2,8 @@
 
 Website informasi dan sumber belajar manajemen pendidikan. Dibuat dengan Next.js, tanpa database.
 
+Maskotnya Edu, burung hantu kecil bertoga. Berkas gambar ada di `public/`.
+
 ## Fitur
 
 - Beranda dengan penjelajah siklus fungsi manajemen
