@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Wix_Madefor_Display, Wix_Madefor_Text } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import Reveal from "@/components/Reveal";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const font = Inter({ subsets: ["latin"], variable: "--font", display: "swap", axes: ["opsz"] });
+const text = Wix_Madefor_Text({ subsets: ["latin"], variable: "--font", display: "swap" });
+const display = Wix_Madefor_Display({ subsets: ["latin"], variable: "--font-head", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -16,18 +16,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f5f7",
+  themeColor: "#ffffff",
   viewportFit: "cover",
 };
 
-const themeScript = `try{var t=localStorage.getItem("tema");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){}`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={font.variable} suppressHydrationWarning data-scroll-behavior="smooth">
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html lang="id" className={`${text.variable} ${display.variable}`}>
       <body>
         <a href="#konten" className="skip">
           Langsung ke isi
@@ -35,7 +30,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="konten">{children}</main>
         <Footer />
-        <Reveal />
       </body>
     </html>
   );

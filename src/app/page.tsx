@@ -1,239 +1,115 @@
 import Link from "next/link";
-import {
-  CaretRightIcon,
-  ChalkboardTeacherIcon,
-  MegaphoneIcon,
-  NewspaperIcon,
-  NotePencilIcon,
-  StudentIcon,
-  UsersThreeIcon,
-} from "@phosphor-icons/react/dist/ssr";
-import CycleExplorer from "@/components/CycleExplorer";
-import EduHero from "@/components/EduHero";
-import ExamCard from "@/components/ExamCard";
-import MateriIcon from "@/components/MateriIcon";
-import TryQuestion from "@/components/TryQuestion";
+import { BooksIcon, BookOpenTextIcon, EnvelopeSimpleIcon, ImagesIcon, ListChecksIcon, MagnifyingGlassIcon, NewspaperIcon, NotePencilIcon, ScalesIcon } from "@phosphor-icons/react/dist/ssr";
 import { artikelTerbaru } from "@/content/artikel";
 import { materi } from "@/content/materi";
-import { perangkat } from "@/content/perangkat";
-import { referensi } from "@/content/referensi";
-import { formatDate } from "@/content/site";
-import { namaPendek } from "@/content/tema";
+import { formatDate, site } from "@/content/site";
+import { suggestions } from "@/lib/search";
 
-const audiences = [
-  { Icon: StudentIcon, color: "#0a5ec7", who: "Mahasiswa", gain: "Ringkasan materi, contoh penerapan, dan referensi yang bisa disalin sitasinya untuk tugas kuliah.", href: "/materi", cta: "Buka materi" },
-  { Icon: ChalkboardTeacherIcon, color: "#b25a00", who: "Pendidik dan tenaga kependidikan", gain: "Format notulen, agenda, laporan, dan inventaris yang tinggal diisi lalu dicetak.", href: "/perangkat", cta: "Isi format" },
-  { Icon: UsersThreeIcon, color: "#1b7a47", who: "Masyarakat umum", gain: "Penjelasan sederhana tentang cara lembaga pendidikan dikelola, lengkap dengan kabar kebijakannya.", href: "/artikel", cta: "Baca tulisan" },
+const fitur = [
+  { href: "/materi", Icon: BookOpenTextIcon, judul: "Materi Manajemen", isi: "Ringkasan materi dan konsep dasar manajemen pendidikan yang disusun runtut." },
+  { href: "/artikel", Icon: NewspaperIcon, judul: "Artikel dan Berita", isi: "Tulisan dan kabar pendidikan untuk memahami perkembangan isu terkini." },
+  { href: "/referensi", Icon: BooksIcon, judul: "Referensi Akademik", isi: "Buku, jurnal, dan portal publikasi untuk mendukung tugas kuliah." },
+  { href: "/kebijakan", Icon: ScalesIcon, judul: "Kebijakan Pendidikan", isi: "Daftar peraturan penting dengan tautan ke sumber resminya." },
+  { href: "/perangkat", Icon: NotePencilIcon, judul: "Perangkat Administrasi", isi: "Format dokumen administrasi sekolah yang bisa diisi dan dicetak." },
+  { href: "/galeri", Icon: ImagesIcon, judul: "Galeri Kegiatan", isi: "Dokumentasi seminar, lokakarya, dan diskusi akademik." },
+  { href: "/cari", Icon: MagnifyingGlassIcon, judul: "Pencarian", isi: "Temukan materi, artikel, dan referensi dengan kata kunci." },
+  { href: "/ujian", Icon: ListChecksIcon, judul: "Latihan Kuis", isi: "Kuis tiap materi dan ujian dari seluruh materi." },
+  { href: "/kontak", Icon: EnvelopeSimpleIcon, judul: "Kontak dan Saran", isi: "Sampaikan pertanyaan, saran, dan masukan untuk EduManage." },
 ];
 
-export default function Home() {
-  const news = artikelTerbaru.slice(0, 3);
+const pilihan = ["pengertian-manajemen-pendidikan", "perencanaan-pendidikan", "manajemen-peserta-didik"];
 
+export default function Home() {
   return (
     <>
-      <section className="wrap hero">
-        <div className="hero-copy">
-          <p className="h1-brand">EduManage</p>
-          <h1>
-            Mengenal dan Mengembangkan{" "}
-            <span className="scribble">
-              Manajemen Pendidikan
-              <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M4 12 C 62 5, 150 3, 296 8 M 30 15 C 110 11, 190 11, 262 13" pathLength="1" />
-              </svg>
-            </span>
-          </h1>
-          <p className="lead">Materi, artikel, dan referensi untuk memahami cara mengelola pendidikan. Baca satu topik, lihat contohnya di sekolah, lalu uji pemahamanmu.</p>
-          <div className="row hero-actions">
-            <Link href={`/materi/${materi[0].slug}`} className="btn lg">
-              Mulai materi pertama
+      <div className="wrap">
+        <section className="hero">
+          <h1>EduManage: Manajemen Pendidikan</h1>
+          <p>{site.description.replace("Website", "EduManage adalah website")}</p>
+          <div className="row">
+            <Link href="/materi" className="btn">
+              Mulai Belajar
             </Link>
-            <Link href="#coba" className="link">
-              atau coba satu soal dulu
+            <Link href="/artikel" className="btn ghost">
+              Baca Artikel
             </Link>
           </div>
+        </section>
+      </div>
+
+      <section className="tint section center" aria-labelledby="h-cari">
+        <div className="wrap">
+          <h2 id="h-cari">Pencarian Utama</h2>
+          <p>Cari materi, artikel, atau referensi akademik di EduManage.</p>
+          <form className="home-search" action="/cari" role="search">
+            <label htmlFor="q" className="sr">
+              Kata kunci
+            </label>
+            <input id="q" name="q" required placeholder="manajemen peserta didik..." />
+            <button className="btn" type="submit">
+              Cari Sekarang
+            </button>
+          </form>
+          <p className="suggest">
+            {suggestions.map((s) => (
+              <Link key={s} href={`/cari?q=${encodeURIComponent(s)}`} className="gold">
+                {s}
+              </Link>
+            ))}
+          </p>
         </div>
-        <EduHero />
       </section>
 
-      <section className="wrap apps-wrap" aria-labelledby="h-materi">
-        <h2 id="h-materi">Pilih topik</h2>
-        <ul className="apps">
-          {materi.map((m) => (
-            <li key={m.slug}>
-              <Link href={`/materi/${m.slug}`} aria-label={m.title}>
-                <MateriIcon slug={m.slug} size={64} />
-                <span>{namaPendek[m.slug]}</span>
+      <section className="wrap section" aria-labelledby="h-fitur">
+        <h2 id="h-fitur" className="title">
+          Jelajahi Fitur EduManage
+        </h2>
+        <ul className="grid3">
+          {fitur.map(({ href, Icon, judul, isi }) => (
+            <li key={href}>
+              <Link href={href} className="box">
+                <Icon size={34} aria-hidden="true" />
+                <h3>{judul}</h3>
+                <p>{isi}</p>
               </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="band section" aria-labelledby="h-siklus">
-        <div className="wrap split">
-          <div>
-            <h2 id="h-siklus">Pahami inti manajemen lewat satu siklus</h2>
-            <p className="muted lead-text">
-              Rencana, organisasi, pelaksanaan, dan pengawasan saling menyambung. Pilih satu bagian untuk melihat contohnya di sekolah.
-            </p>
-            <Link href={`/materi/${materi[0].slug}`} className="btn">
-              Pelajari konsep dasarnya
-            </Link>
-          </div>
-          <CycleExplorer />
-        </div>
-      </section>
-
-      <section className="wrap section split" id="coba" aria-labelledby="h-coba">
-        <div className="try-intro">
-          <h2 id="h-coba">Sudah seberapa paham? Coba jawab.</h2>
-          <p className="muted lead-text">Jawabanmu langsung diberi penjelasan. Tidak ada nilai yang dikirim ke mana pun.</p>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/maskot.svg" alt="" width={570} height={560} loading="lazy" className="try-mascot" />
-        </div>
-        <TryQuestion />
-      </section>
-
-      <div className="wrap">
-        <ExamCard />
-      </div>
-
-      <section className="wrap section" aria-labelledby="h-siapa">
-        <div className="section-head center">
-          <h2 id="h-siapa">Dibuat untuk yang ingin belajar dan bekerja lebih rapi</h2>
-        </div>
-        <ul className="group benefits">
-          {audiences.map(({ Icon, color, who, gain, href, cta }) => (
-            <li key={who}>
-              <span className="app-icon" style={{ width: 52, height: 52, borderRadius: 14, background: color }} aria-hidden="true">
-                <Icon size={28} weight="fill" />
-              </span>
-              <div>
-                <h3>{who}</h3>
-                <p>{gain}</p>
-                <Link href={href} className="link">
-                  {cta}
+      <section className="wrap section" aria-labelledby="h-pilihan">
+        <h2 id="h-pilihan" className="title">
+          Materi Pilihan
+        </h2>
+        <ul className="grid3">
+          {materi
+            .filter((m) => pilihan.includes(m.slug))
+            .map((m) => (
+              <li key={m.slug} className="box">
+                <h3>{m.title}</h3>
+                <p>{m.summary}</p>
+                <Link href={`/materi/${m.slug}`} className="btn sm">
+                  Pelajari
                 </Link>
-              </div>
-            </li>
-          ))}
+              </li>
+            ))}
         </ul>
       </section>
 
       <section className="wrap section" aria-labelledby="h-artikel">
-        <div className="section-head">
-          <h2 id="h-artikel">Artikel dan berita terbaru</h2>
-          <Link href="/artikel" className="btn ghost sm">
-            Semua tulisan
-          </Link>
-        </div>
-        <ul className="covers">
-          {news.map((a, i) => {
-            const Icon = a.kind === "Berita" ? MegaphoneIcon : NewspaperIcon;
-            return (
-              <li key={a.slug}>
-                <Link href={`/artikel/${a.slug}`}>
-                  <span className={`cover c${i + 1}`} aria-hidden="true">
-                    <Icon size={64} weight="duotone" />
-                  </span>
-                  <span className="cover-body">
-                    <small>
-                      {a.topic} · {formatDate(a.date)}
-                    </small>
-                    <h3>{a.title}</h3>
-                    <p>{a.excerpt}</p>
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      <section className="band section" aria-labelledby="h-ref">
-        <div className="wrap split">
-          <div>
-            <h2 id="h-ref">Referensi akademik yang bisa ditelusuri</h2>
-            <p className="muted lead-text">Buku, jurnal, dan portal publikasi dengan tautan ke sumber aslinya. Sitasinya bisa disalin.</p>
-            <div className="row">
-              <Link href="/referensi" className="btn">
-                Buka daftar referensi
-              </Link>
-              <Link href="/kebijakan" className="btn ghost">
-                Baca kebijakan
-              </Link>
-            </div>
-          </div>
-          <ul className="group">
-            {referensi
-              .filter((r) => ["usman-manajemen", "jamp", "imp", "garuda"].includes(r.id))
-              .map((r) => (
-                <li key={r.id}>
-                  <Link href={`/referensi#${r.id}`} className="item">
-                    <span className="tag blue">{r.type}</span>
-                    <span className="item-body">
-                      <strong>{r.title}</strong>
-                      <span>{r.author}</span>
-                    </span>
-                    <CaretRightIcon className="chev" size={16} aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="wrap section" aria-labelledby="h-alat">
-        <div className="section-head">
-          <div>
-            <h2 id="h-alat">Perangkat administrasi siap isi</h2>
-            <p>Isi langsung di browser, lalu cetak, simpan sebagai PDF, atau unduh untuk Word.</p>
-          </div>
-        </div>
-        <ul className="tools">
-          {perangkat.map((p) => (
-            <li key={p.slug}>
-              <Link href={`/perangkat/${p.slug}`} className="sheet-card">
-                <span className="mini-paper" aria-hidden="true">
-                  <NotePencilIcon size={24} weight="duotone" />
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <h3>{p.title}</h3>
-                <p className="muted small">{p.summary}</p>
+        <h2 id="h-artikel">Artikel Terbaru</h2>
+        <ul className="grid3">
+          {artikelTerbaru.slice(0, 3).map((a) => (
+            <li key={a.slug} className="box">
+              <small>{formatDate(a.date)}</small>
+              <h3>{a.title}</h3>
+              <p>{a.excerpt}</p>
+              <Link href={`/artikel/${a.slug}`} className="gold">
+                Baca Selengkapnya
               </Link>
             </li>
           ))}
-          <li>
-            <Link href="/glosarium" className="sheet-card glossary-card">
-              <h3>Ketemu istilah asing?</h3>
-              <p className="small">Buka glosarium untuk penjelasan singkat istilah manajemen pendidikan.</p>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/maskot-kepala.svg" alt="" width={130} height={124} loading="lazy" />
-            </Link>
-          </li>
         </ul>
-      </section>
-
-      <section className="wrap">
-        <div className="closing">
-          <div>
-            <h2>Siap belajar bareng Edu?</h2>
-            <p>Mulai dari satu materi hari ini. Tanpa daftar akun, progresmu tersimpan di perangkat.</p>
-            <div className="row" style={{ marginTop: 22 }}>
-              <Link href={`/materi/${materi[0].slug}`} className="btn lg sun">
-                Mulai belajar sekarang
-              </Link>
-              <Link href="/kontak" className="btn lg outline">
-                Kirim saran
-              </Link>
-            </div>
-          </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/maskot.svg" alt="" width={570} height={560} loading="lazy" />
-        </div>
       </section>
     </>
   );

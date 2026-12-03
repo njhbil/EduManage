@@ -3,29 +3,11 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import {
-  CaretRightIcon,
-  GraduationCapIcon,
-  HouseIcon,
-  ListIcon,
-  MagnifyingGlassIcon,
-  MoonIcon,
-  NewspaperIcon,
-  NotePencilIcon,
-  SunIcon,
-  XIcon,
-} from "@phosphor-icons/react/dist/ssr";
-import { mainNav, secondaryNav } from "@/content/site";
+import { CaretRightIcon, ListIcon, MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
+import { mainNav } from "@/content/site";
 import { search, suggestions } from "@/lib/search";
 
-const tabs = [
-  { href: "/", label: "Beranda", Icon: HouseIcon },
-  { href: "/materi", label: "Materi", Icon: GraduationCapIcon },
-  { href: "/artikel", label: "Artikel", Icon: NewspaperIcon },
-  { href: "/perangkat", label: "Perangkat", Icon: NotePencilIcon },
-];
-
-const sheetLinks = [...mainNav.filter((n) => !tabs.some((t) => t.href === n.href)), ...secondaryNav];
+const links = [{ href: "/", label: "Beranda" }, ...mainNav];
 
 export default function Header() {
   const path = usePathname();
@@ -58,17 +40,6 @@ export default function Header() {
     menuRef.current?.close();
   }, [path]);
 
-  function toggleTheme() {
-    const root = document.documentElement;
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    try {
-      localStorage.setItem("tema", next);
-    } catch {
-      /* tema tetap berlaku untuk sesi ini */
-    }
-  }
-
   const closeOnBackdrop = (e: React.MouseEvent<HTMLDialogElement>) => {
     if (e.target === e.currentTarget) e.currentTarget.close();
   };
@@ -79,13 +50,11 @@ export default function Header() {
         <div className="wrap header-row">
           <Link href="/" className="brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.svg" alt="" width={36} height={36} />
-            <span>
-              Edu<b>Manage</b>
-            </span>
+            <img src="/logo.svg" alt="" width={34} height={34} />
+            EduManage
           </Link>
           <nav className="nav" aria-label="Menu utama">
-            {mainNav.map((n) => (
+            {links.map((n) => (
               <Link key={n.href} href={n.href} aria-current={active(n.href)}>
                 {n.label}
               </Link>
@@ -94,58 +63,32 @@ export default function Header() {
           <div className="header-tools">
             <button type="button" className="icon-btn" onClick={openSearch} aria-label="Buka pencarian">
               <MagnifyingGlassIcon size={20} aria-hidden="true" />
-              <span className="search-label">
-                <kbd>Ctrl K</kbd>
-              </span>
-            </button>
-            <button type="button" className="icon-btn" onClick={toggleTheme} aria-label="Ganti mode terang atau gelap">
-              <MoonIcon size={20} className="only-light" aria-hidden="true" />
-              <SunIcon size={20} className="only-dark" aria-hidden="true" />
             </button>
             <button
               type="button"
               className="icon-btn desktop-menu"
+              aria-expanded={menuOpen}
               onClick={() => {
                 menuRef.current?.showModal();
                 setMenuOpen(true);
               }}
-              aria-label="Menu lainnya"
+              aria-label="Buka menu"
             >
-              <ListIcon size={20} aria-hidden="true" />
+              <ListIcon size={26} aria-hidden="true" />
             </button>
           </div>
         </div>
       </header>
 
-      <nav className="tabbar" aria-label="Menu ponsel">
-        {tabs.map(({ href, label, Icon }) => (
-          <Link key={href} href={href} aria-current={active(href)}>
-            <Icon size={22} weight={active(href) ? "fill" : "regular"} aria-hidden="true" />
-            {label}
-          </Link>
-        ))}
-        <button
-          type="button"
-          aria-expanded={menuOpen}
-          onClick={() => {
-            menuRef.current?.showModal();
-            setMenuOpen(true);
-          }}
-        >
-          <ListIcon size={22} aria-hidden="true" />
-          Lainnya
-        </button>
-      </nav>
-
-      <dialog ref={menuRef} className="sheet" aria-label="Menu lainnya" onClose={() => setMenuOpen(false)} onClick={closeOnBackdrop}>
+      <dialog ref={menuRef} className="sheet" aria-label="Menu" onClose={() => setMenuOpen(false)} onClick={closeOnBackdrop}>
         <div className="dialog-head">
-          <h2 style={{ fontSize: "1.1rem", flex: 1 }}>Menu lainnya</h2>
+          <h2 style={{ fontSize: "1.1rem", flex: 1 }}>Menu</h2>
           <button type="button" className="icon-btn" onClick={() => menuRef.current?.close()} aria-label="Tutup menu">
             <XIcon size={18} aria-hidden="true" />
           </button>
         </div>
         <ul className="dialog-body" style={{ listStyle: "none" }}>
-          {sheetLinks.map((n) => (
+          {links.map((n) => (
             <li key={n.href}>
               <Link href={n.href} className="item" style={{ minHeight: 52, padding: "10px 12px", borderRadius: 12 }} onClick={() => menuRef.current?.close()} aria-current={active(n.href)}>
                 <span className="item-body">

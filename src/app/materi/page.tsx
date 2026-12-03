@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ExamCard from "@/components/ExamCard";
 import MateriList from "@/components/MateriList";
 import PageHead from "@/components/PageHead";
 
@@ -10,9 +9,13 @@ export default function Page() {
   return (
     <>
       <PageHead title="Materi Manajemen Pendidikan">Mulai dari konsep dasar, lalu lanjutkan ke bidang kajiannya. Urutannya disusun agar mudah diikuti.</PageHead>
-      <div className="wrap" style={{ maxWidth: 800 }}>
+      <div className="wrap">
         <MateriList />
-        <ExamCard />
+        <p style={{ marginTop: 20 }}>
+          <Link href="/ujian" className="btn">
+            Latihan Kuis Seluruh Materi
+          </Link>
+        </p>
         <p className="muted" style={{ marginTop: 20 }}>
           Bertemu istilah baru?{" "}
           <Link href="/glosarium" className="link">

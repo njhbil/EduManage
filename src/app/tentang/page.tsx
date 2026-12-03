@@ -41,16 +41,6 @@ export default function Page() {
             ))}
           </ul>
         </div>
-        <section className="panel meet">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/maskot.svg" alt="Maskot Edu" width={200} height={196} />
-          <div>
-            <h2 style={{ fontSize: "1.4rem" }}>Kenalan dengan Edu</h2>
-            <p className="muted" style={{ marginTop: 8 }}>
-              Burung hantu kecil bertoga yang selalu membawa daftar periksa. Toganya mewakili semangat belajar, daftar periksanya mewakili kebiasaan mengelola dengan rapi.
-            </p>
-          </div>
-        </section>
         <section className="stack">
           <h2 style={{ fontSize: "1.4rem" }}>Tim penyusun</h2>
           <ul className="group">

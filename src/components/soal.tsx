@@ -41,24 +41,3 @@ export function Pilihan({ item, picked, reveal, onPick }: { item: Soal; picked: 
     </div>
   );
 }
-
-export function Edu({ mood, children }: { mood: "biasa" | "senang" | "sedih"; children: React.ReactNode }) {
-  const src = mood === "biasa" ? "/maskot-kepala.svg" : `/edu-${mood}.svg`;
-  return (
-    <div className="edu-says">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img key={mood} src={src} alt="" width={84} height={80} className={`mood-${mood}`} />
-      <p>{children}</p>
-    </div>
-  );
-}
-
-export function Confetti() {
-  return (
-    <div className="confetti" aria-hidden="true">
-      {Array.from({ length: 28 }, (_, i) => (
-        <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 7) * 0.11}s`, rotate: `${(i * 53) % 180}deg` }} />
-      ))}
-    </div>
-  );
-}

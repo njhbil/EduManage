@@ -19,19 +19,16 @@ export const site = {
 };
 
 export const mainNav = [
+  { href: "/tentang", label: "Tentang Kami" },
   { href: "/materi", label: "Materi" },
-  { href: "/ujian", label: "Ujian" },
-  { href: "/artikel", label: "Artikel" },
   { href: "/referensi", label: "Referensi" },
   { href: "/kebijakan", label: "Kebijakan" },
-  { href: "/perangkat", label: "Perangkat" },
-];
-
-export const secondaryNav = [
-  { href: "/glosarium", label: "Glosarium" },
+  { href: "/perangkat", label: "Administrasi" },
   { href: "/galeri", label: "Galeri" },
-  { href: "/tentang", label: "Tentang Kami" },
-  { href: "/kontak", label: "Kontak dan Saran" },
+  { href: "/kontak", label: "Kontak" },
+  { href: "/glosarium", label: "Glosarium" },
+  { href: "/ujian", label: "Kuis" },
+  { href: "/artikel", label: "Artikel" },
 ];
 
 export function formatDate(iso: string) {

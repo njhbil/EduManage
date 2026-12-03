@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { materi } from "@/content/materi";
 import { useStored } from "@/lib/storage";
-import { Confetti, Edu, Pilihan, susun, type Soal } from "./soal";
+import { Pilihan, susun, type Soal } from "./soal";
 
 type Butir = Soal & { slug: string; topic: string };
 
@@ -44,9 +44,7 @@ export default function Exam() {
   if (!paper) {
     return (
       <div className="panel result">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/maskot.svg" alt="" width={190} height={187} />
-        <h2>Siap diuji Edu?</h2>
+        <h2>Petunjuk ujian</h2>
         <p className="muted">
           {TOTAL} soal acak, {PER_TOPIK} dari setiap materi. Lulus bila benar minimal {LULUS}. Pembahasan muncul setelah selesai.
         </p>
@@ -55,7 +53,7 @@ export default function Exam() {
             Nilai terbaikmu: {best} dari {TOTAL}
           </p>
         )}
-        <button type="button" className="btn lg" onClick={start}>
+        <button type="button" className="btn" onClick={start}>
           Mulai ujian
         </button>
       </div>
@@ -68,18 +66,15 @@ export default function Exam() {
     const passed = score >= LULUS;
     const wrong = paper.map((p, i) => ({ p, picked: answers[i] })).filter(({ p, picked }) => picked !== p.answer);
     return (
-      <div className="stack slide-in">
+      <div className="stack">
         <div className="panel result" role="status">
-          {passed && <Confetti />}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={passed ? "/edu-senang.svg" : "/edu-sedih.svg"} alt="" width={160} height={152} />
           <p className="score">
             {score}
             <span>/{paper.length}</span>
           </p>
-          <h2>{passed ? "Selamat, kamu lulus!" : "Belum lulus, tapi sudah mencoba."}</h2>
-          <p className="muted">{passed ? "Edu bangga. Coba lagi kapan saja untuk soal yang berbeda." : `Perlu ${LULUS} jawaban benar. Pelajari lagi topik yang masih merah.`}</p>
-          <button type="button" className="btn lg" onClick={start}>
+          <h2>{passed ? "Lulus" : "Belum lulus"}</h2>
+          <p className="muted">{passed ? "Ujian dapat diulang dengan susunan soal yang berbeda." : `Perlu ${LULUS} jawaban benar. Pelajari lagi topik yang masih merah.`}</p>
+          <button type="button" className="btn" onClick={start}>
             Ujian lagi
           </button>
         </div>
@@ -137,19 +132,16 @@ export default function Exam() {
     setStep(step + 1);
   }
 
-  const half = Math.floor(paper.length / 2);
-  const cheer = step === 0 ? "Mulai! Baca soalnya baik-baik." : step === half ? "Sudah setengah jalan, hebat." : step === paper.length - 1 ? "Soal terakhir. Semangat!" : picked === null ? "Pilih satu jawaban." : "Oke, bisa diganti sebelum lanjut.";
 
   return (
-    <div className="panel stack quiz">
+    <div className="panel stack">
       <div className="bar" role="progressbar" aria-label="Kemajuan ujian" aria-valuemin={0} aria-valuemax={paper.length} aria-valuenow={step}>
         <i style={{ width: "100%", transform: `scaleX(${(step + 1) / paper.length})` }} />
       </div>
       <p className="muted small">
         Soal {step + 1} dari {paper.length} · {item.topic}
       </p>
-      <div key={step} className="stack slide-in">
-        <Edu mood="biasa">{cheer}</Edu>
+      <div key={step} className="stack">
         <p className="question">{item.q}</p>
         <Pilihan item={item} picked={picked} reveal={false} onPick={choose} />
       </div>
