@@ -11,7 +11,6 @@ import { gambar, sampulArtikel } from "@/content/foto";
 import { foto } from "@/content/galeri";
 import { materi } from "@/content/materi";
 import { formatDate, site, tampil } from "@/content/site";
-import { suggestions } from "@/lib/search";
 
 const sapaan = [
   "Halo, aku Edu! Mau belajar apa hari ini?",
@@ -51,13 +50,6 @@ export default function Home() {
               Cari
             </button>
           </form>
-          <div className="chips" hidden={!tampil.materi}>
-            {suggestions.map((s) => (
-              <Link key={s} href={`/cari?q=${encodeURIComponent(s)}`} className="chip">
-                {s}
-              </Link>
-            ))}
-          </div>
         </div>
         <figure className="hero-photo">
           <Image src={gambar.kelas.src} alt={gambar.kelas.alt} width={1280} height={853} priority sizes="(max-width: 900px) 100vw, 540px" />
