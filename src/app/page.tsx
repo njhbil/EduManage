@@ -39,6 +39,7 @@ export default function Home() {
         <div className="hero-text">
           <h1>{site.title}</h1>
           <p>{site.description.replace("Website", "EduManage adalah website")}</p>
+          <Edu kata={sapaan} />
           <div className="row">
             <Link href="/materi" className="btn">
               Mulai belajar
@@ -47,7 +48,6 @@ export default function Home() {
               Baca artikel
             </Link>
           </div>
-          <Edu kata={sapaan} />
         </div>
         <figure className="hero-photo">
           <Image src={gambar.kelas.src} alt={gambar.kelas.alt} width={1280} height={853} priority sizes="(max-width: 900px) 100vw, 540px" />
