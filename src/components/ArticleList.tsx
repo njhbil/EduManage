@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { CaretRightIcon, MegaphoneIcon, NewspaperIcon } from "@phosphor-icons/react/dist/ssr";
 import { artikelTerbaru } from "@/content/artikel";
+import { sampulArtikel } from "@/content/foto";
 import { formatDate } from "@/content/site";
 
 const filters = ["Semua", "Artikel", "Berita"] as const;
@@ -15,7 +16,7 @@ export default function ArticleList() {
   return (
     <>
       <div className="toolbar">
-        <div className="row" role="group" aria-label="Saring jenis tulisan">
+        <div className="chips" role="group" aria-label="Saring jenis tulisan">
           {filters.map((f) => (
             <button key={f} type="button" className="chip" aria-pressed={f === filter} onClick={() => setFilter(f)}>
               {f}
@@ -23,23 +24,20 @@ export default function ArticleList() {
           ))}
         </div>
       </div>
-      <ul className="group">
+      <ul className="cards">
         {list.map((a) => {
-          const Icon = a.kind === "Berita" ? MegaphoneIcon : NewspaperIcon;
+          const g = sampulArtikel[a.slug];
           return (
             <li key={a.slug}>
-              <Link href={`/artikel/${a.slug}`} className="item" style={{ paddingBlock: 20 }}>
-                <span className="tile">
-                  <Icon size={22} weight="duotone" aria-hidden="true" />
-                </span>
-                <span className="item-body">
-                  <strong>{a.title}</strong>
-                  <span>{a.excerpt}</span>
-                  <span>
+              <Link href={`/artikel/${a.slug}`} className="card">
+                {g && <Image src={g.src} alt="" width={640} height={420} sizes="(max-width: 640px) 100vw, 420px" />}
+                <span className="card-body">
+                  <span className="muted small">
                     {a.kind} · {a.topic} · {formatDate(a.date)}
                   </span>
+                  <strong>{a.title}</strong>
+                  <span className="muted">{a.excerpt}</span>
                 </span>
-                <CaretRightIcon className="chev" size={16} aria-hidden="true" />
               </Link>
             </li>
           );

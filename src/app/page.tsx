@@ -1,117 +1,142 @@
-import BelumAda from "@/components/BelumAda";
+import Image from "next/image";
 import Link from "next/link";
-import { BooksIcon, BookOpenTextIcon, EnvelopeSimpleIcon, ImagesIcon, ListChecksIcon, MagnifyingGlassIcon, NewspaperIcon, NotePencilIcon, ScalesIcon } from "@phosphor-icons/react/dist/ssr";
+import {
+  BooksIcon, BookOpenTextIcon, CaretRightIcon, EnvelopeSimpleIcon, ImagesIcon, ListChecksIcon,
+  MagnifyingGlassIcon, NewspaperIcon, NotePencilIcon, ScalesIcon,
+} from "@phosphor-icons/react/dist/ssr";
+import BelumAda from "@/components/BelumAda";
+import CobaSoal from "@/components/CobaSoal";
+import Lanjut from "@/components/Lanjut";
+import Sumber from "@/components/Sumber";
 import { artikelTerbaru } from "@/content/artikel";
+import { gambar, sampulArtikel } from "@/content/foto";
+import { foto } from "@/content/galeri";
 import { materi } from "@/content/materi";
 import { formatDate, site, tampil } from "@/content/site";
 import { suggestions } from "@/lib/search";
 
 const fitur = [
-  { href: "/materi", Icon: BookOpenTextIcon, judul: "Materi Manajemen", isi: "Ringkasan materi dan konsep dasar manajemen pendidikan yang disusun runtut." },
-  { href: "/artikel", Icon: NewspaperIcon, judul: "Artikel dan Berita", isi: "Tulisan dan kabar pendidikan untuk memahami perkembangan isu terkini." },
-  { href: "/referensi", Icon: BooksIcon, judul: "Referensi Akademik", isi: "Buku, jurnal, dan portal publikasi untuk mendukung tugas kuliah." },
-  { href: "/kebijakan", Icon: ScalesIcon, judul: "Kebijakan Pendidikan", isi: "Daftar peraturan penting dengan tautan ke sumber resminya." },
-  { href: "/perangkat", Icon: NotePencilIcon, judul: "Perangkat Administrasi", isi: "Format dokumen administrasi sekolah yang bisa diisi dan dicetak." },
-  { href: "/galeri", Icon: ImagesIcon, judul: "Galeri Kegiatan", isi: "Dokumentasi seminar, lokakarya, dan diskusi akademik." },
-  { href: "/cari", Icon: MagnifyingGlassIcon, judul: "Pencarian", isi: "Temukan materi, artikel, dan referensi dengan kata kunci." },
-  { href: "/ujian", Icon: ListChecksIcon, judul: "Latihan Kuis", isi: "Kuis tiap materi dan ujian dari seluruh materi." },
-  { href: "/kontak", Icon: EnvelopeSimpleIcon, judul: "Kontak dan Saran", isi: "Sampaikan pertanyaan, saran, dan masukan untuk EduManage." },
+  { href: "/materi", Icon: BookOpenTextIcon, warna: "#2447a8", judul: "Materi" },
+  { href: "/artikel", Icon: NewspaperIcon, warna: "#c2410c", judul: "Artikel" },
+  { href: "/referensi", Icon: BooksIcon, warna: "#0f766e", judul: "Referensi" },
+  { href: "/kebijakan", Icon: ScalesIcon, warna: "#6d28d9", judul: "Kebijakan" },
+  { href: "/perangkat", Icon: NotePencilIcon, warna: "#15803d", judul: "Administrasi" },
+  { href: "/galeri", Icon: ImagesIcon, warna: "#be185d", judul: "Galeri" },
+  { href: "/ujian", Icon: ListChecksIcon, warna: "#a16207", judul: "Kuis" },
+  { href: "/glosarium", Icon: MagnifyingGlassIcon, warna: "#0369a1", judul: "Glosarium" },
+  { href: "/kontak", Icon: EnvelopeSimpleIcon, warna: "#4b5563", judul: "Kontak" },
 ];
 
 const pilihan = ["pengertian-manajemen-pendidikan", "perencanaan-pendidikan", "manajemen-peserta-didik"];
 
+function Judul({ id, href, children }: { id: string; href: string; children: React.ReactNode }) {
+  return (
+    <div className="head">
+      <h2 id={id}>{children}</h2>
+      <Link href={href} className="more">
+        Lihat semua
+      </Link>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <>
-      <div className="wrap">
-        <section className="hero">
-          <h1>EduManage: Manajemen Pendidikan</h1>
+      <section className="wrap hero">
+        <div className="hero-text">
+          <h1>{site.title}</h1>
           <p>{site.description.replace("Website", "EduManage adalah website")}</p>
-          <div className="row">
-            <Link href="/materi" className="btn">
-              Mulai Belajar
-            </Link>
-            <Link href="/artikel" className="btn ghost">
-              Baca Artikel
-            </Link>
-          </div>
-        </section>
-      </div>
-
-      <section className="tint section center" aria-labelledby="h-cari">
-        <div className="wrap">
-          <h2 id="h-cari">Pencarian Utama</h2>
-          <p>Cari materi, artikel, atau referensi akademik di EduManage.</p>
-          <form className="home-search" action="/cari" role="search">
+          <form className="search" action="/cari" role="search">
+            <MagnifyingGlassIcon size={20} aria-hidden="true" />
             <label htmlFor="q" className="sr">
-              Kata kunci
+              Cari materi, artikel, atau referensi
             </label>
-            <input id="q" name="q" required placeholder="manajemen peserta didik..." />
-            <button className="btn" type="submit">
-              Cari Sekarang
+            <input id="q" name="q" required placeholder="Cari materi, artikel, referensi" />
+            <button className="btn sm" type="submit">
+              Cari
             </button>
           </form>
-          <p className="suggest" hidden={!tampil.materi}>
+          <div className="chips" hidden={!tampil.materi}>
             {suggestions.map((s) => (
-              <Link key={s} href={`/cari?q=${encodeURIComponent(s)}`} className="gold">
+              <Link key={s} href={`/cari?q=${encodeURIComponent(s)}`} className="chip">
                 {s}
               </Link>
             ))}
-          </p>
+          </div>
         </div>
+        <figure className="hero-photo">
+          <Image src={gambar.kelas.src} alt={gambar.kelas.alt} width={1280} height={853} priority sizes="(max-width: 900px) 100vw, 540px" />
+          <figcaption>
+            <Sumber g={gambar.kelas} />
+          </figcaption>
+        </figure>
       </section>
 
-      <section className="wrap section" aria-labelledby="h-fitur">
-        <h2 id="h-fitur" className="title">
-          Jelajahi Fitur EduManage
-        </h2>
-        <ul className="grid3">
-          {fitur.map(({ href, Icon, judul, isi }) => (
+      <nav className="wrap section" aria-label="Fitur EduManage">
+        <ul className="apps">
+          {fitur.map(({ href, Icon, warna, judul }) => (
             <li key={href}>
-              <Link href={href} className="box">
-                <Icon size={34} aria-hidden="true" />
-                <h3>{judul}</h3>
-                <p>{isi}</p>
+              <Link href={href} className="app">
+                <span className="app-icon" style={{ background: warna }}>
+                  <Icon size={30} weight="fill" aria-hidden="true" />
+                </span>
+                {judul}
               </Link>
             </li>
           ))}
         </ul>
-      </section>
+        <Lanjut />
+      </nav>
 
-      <section className="wrap section" aria-labelledby="h-pilihan">
-        <h2 id="h-pilihan" className="title">
-          Materi Pilihan
-        </h2>
-        {tampil.materi ? (
-          <ul className="grid3">
-            {materi
-              .filter((m) => pilihan.includes(m.slug))
-              .map((m) => (
-                <li key={m.slug} className="box">
-                  <h3>{m.title}</h3>
-                  <p>{m.summary}</p>
-                  <Link href={`/materi/${m.slug}`} className="btn sm">
-                    Pelajari
-                  </Link>
-                </li>
-              ))}
-          </ul>
-        ) : (
-          <BelumAda apa="Materi pilihan" />
-        )}
+      <section className="wrap section split" aria-labelledby="h-pilihan">
+        <div>
+          <Judul id="h-pilihan" href="/materi">
+            Materi pilihan
+          </Judul>
+          {tampil.materi ? (
+            <ul className="group">
+              {materi
+                .filter((m) => pilihan.includes(m.slug))
+                .map((m) => (
+                  <li key={m.slug}>
+                    <Link href={`/materi/${m.slug}`} className="item">
+                      <span className="item-body">
+                        <strong>{m.title}</strong>
+                        <span>{m.objectives[0]}</span>
+                      </span>
+                      <CaretRightIcon className="chev" size={16} aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          ) : (
+            <BelumAda apa="Materi pilihan" />
+          )}
+        </div>
+        <div>
+          <div className="head">
+            <h2>Coba satu soal</h2>
+          </div>
+          {tampil.materi ? <CobaSoal /> : <BelumAda apa="Latihan soal" />}
+        </div>
       </section>
 
       <section className="wrap section" aria-labelledby="h-artikel">
-        <h2 id="h-artikel">Artikel Terbaru</h2>
+        <Judul id="h-artikel" href="/artikel">
+          Artikel terbaru
+        </Judul>
         {tampil.artikel ? (
-          <ul className="grid3">
+          <ul className="cards">
             {artikelTerbaru.slice(0, 3).map((a) => (
-              <li key={a.slug} className="box">
-                <small>{formatDate(a.date)}</small>
-                <h3>{a.title}</h3>
-                <p>{a.excerpt}</p>
-                <Link href={`/artikel/${a.slug}`} className="gold">
-                  Baca Selengkapnya
+              <li key={a.slug}>
+                <Link href={`/artikel/${a.slug}`} className="card">
+                  {sampulArtikel[a.slug] && <Image src={sampulArtikel[a.slug].src} alt="" width={640} height={420} sizes="(max-width: 640px) 100vw, 360px" />}
+                  <span className="card-body">
+                    <span className="muted small">{formatDate(a.date)}</span>
+                    <strong>{a.title}</strong>
+                    <span className="muted">{a.excerpt}</span>
+                  </span>
                 </Link>
               </li>
             ))}
@@ -119,6 +144,23 @@ export default function Home() {
         ) : (
           <BelumAda apa="Artikel" />
         )}
+      </section>
+
+      <section className="wrap section" aria-labelledby="h-galeri">
+        <Judul id="h-galeri" href="/galeri">
+          Kegiatan pendidikan
+        </Judul>
+        <ul className="strip">
+          {foto.map((f) => (
+            <li key={f.src}>
+              <Link href="/galeri">
+                <Image src={f.src} alt={f.alt} width={480} height={320} sizes="280px" />
+                <span>{f.category}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="muted small">Foto ilustrasi dari Wikimedia Commons. Nama pemotret dan lisensi ada di halaman Galeri.</p>
       </section>
     </>
   );

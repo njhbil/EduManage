@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Wix_Madefor_Display, Wix_Madefor_Text } from "next/font/google";
+import { Inter } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import TabBar from "@/components/TabBar";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const text = Wix_Madefor_Text({ subsets: ["latin"], variable: "--font", display: "swap" });
-const display = Wix_Madefor_Display({ subsets: ["latin"], variable: "--font-head", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -16,13 +16,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#f2f2f7",
   viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${text.variable} ${display.variable}`}>
+    <html lang="id" className={inter.variable}>
       <body>
         <a href="#konten" className="skip">
           Langsung ke isi
@@ -30,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="konten">{children}</main>
         <Footer />
+        <TabBar />
       </body>
     </html>
   );

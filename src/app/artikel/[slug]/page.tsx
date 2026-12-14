@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CopyButton from "@/components/CopyButton";
+import Sumber from "@/components/Sumber";
+import { sampulArtikel } from "@/content/foto";
 import { artikelTerbaru } from "@/content/artikel";
 import { formatDate, site } from "@/content/site";
 
@@ -18,6 +21,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const a = artikelTerbaru.find((x) => x.slug === slug);
   if (!a) notFound();
+  const sampul = sampulArtikel[a.slug];
   const words = a.body.map((b) => b.text).join(" ").split(/\s+/).length;
   const others = artikelTerbaru.filter((x) => x.slug !== a.slug);
   const related = [...others.filter((x) => x.topic === a.topic), ...others.filter((x) => x.topic !== a.topic)].slice(0, 3);
@@ -33,6 +37,14 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <p className="muted" style={{ margin: "16px 0 28px" }}>
         {a.kind} oleh {a.author} · Terbit {formatDate(a.date)} · {Math.max(1, Math.round(words / 200))} menit baca
       </p>
+      {sampul && (
+        <figure className="cover">
+          <Image src={sampul.src} alt={sampul.alt} width={1280} height={720} priority sizes="(max-width: 760px) 100vw, 760px" />
+          <figcaption>
+            <Sumber g={sampul} />
+          </figcaption>
+        </figure>
+      )}
       <div className="prose">
         {a.body.map((b) => (
           <section key={b.text}>
