@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CaretRightIcon, MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr";
+import { CaretRightIcon } from "@phosphor-icons/react/dist/ssr";
 import Apps from "@/components/Apps";
 import Edu from "@/components/Edu";
 import BelumAda from "@/components/BelumAda";
@@ -37,19 +37,17 @@ export default function Home() {
     <>
       <section className="wrap hero">
         <div className="hero-text">
-          <Edu kata={sapaan} />
           <h1>{site.title}</h1>
           <p>{site.description.replace("Website", "EduManage adalah website")}</p>
-          <form className="search" action="/cari" role="search">
-            <MagnifyingGlassIcon size={20} aria-hidden="true" />
-            <label htmlFor="q" className="sr">
-              Cari materi, artikel, atau referensi
-            </label>
-            <input id="q" name="q" required placeholder="Cari materi, artikel, referensi" />
-            <button className="btn sm" type="submit">
-              Cari
-            </button>
-          </form>
+          <div className="row">
+            <Link href="/materi" className="btn">
+              Mulai belajar
+            </Link>
+            <Link href="/artikel" className="btn ghost">
+              Baca artikel
+            </Link>
+          </div>
+          <Edu kata={sapaan} />
         </div>
         <figure className="hero-photo">
           <Image src={gambar.kelas.src} alt={gambar.kelas.alt} width={1280} height={853} priority sizes="(max-width: 900px) 100vw, 540px" />
