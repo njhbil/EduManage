@@ -1,13 +1,13 @@
 // Sakelar isi. Isinya tetap tersimpan di src/content, hanya disembunyikan.
 // Ubah false menjadi true pada bagian yang sudah siap ditampilkan.
 export const tampil: Record<"materi" | "artikel" | "referensi" | "kebijakan" | "perangkat" | "glosarium" | "tentang", boolean> = {
-  materi: false, // termasuk kuis tiap materi dan latihan kuis
-  artikel: false,
-  referensi: false,
-  kebijakan: false,
-  perangkat: false,
-  glosarium: false,
-  tentang: false,
+  materi: true, // termasuk kuis tiap materi dan latihan kuis
+  artikel: true,
+  referensi: true,
+  kebijakan: true,
+  perangkat: true,
+  glosarium: true,
+  tentang: true,
 };
 
 export const site = {
