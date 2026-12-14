@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { CheckCircleIcon } from "@phosphor-icons/react/dist/ssr";
 import type { Materi } from "@/content/materi";
 import { NONE, useStored } from "@/lib/storage";
+import Edu from "./Edu";
 import { Pilihan, putar } from "./soal";
 
 export default function Quiz({ slug, items }: { slug: string; items: Materi["quiz"] }) {
@@ -60,6 +61,14 @@ export default function Quiz({ slug, items }: { slug: string; items: Materi["qui
           </div>
         ) : (
           <div className="result slide-in" role="status">
+            {passed && (
+              <div className="confetti" aria-hidden="true">
+                {Array.from({ length: 24 }, (_, i) => (
+                  <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 8) * 0.08}s`, background: ["#2447a8", "#ffd24d", "#e8861c", "#17693a"][i % 4] }} />
+                ))}
+              </div>
+            )}
+            <Edu size={110} kata={passed ? ["Yeay, kamu keren!", "Satu bintang buat kamu."] : ["Tidak apa-apa, coba lagi ya.", "Aku temani sampai bisa."]} />
             <p className="score">
               {score}
               <span>/{soal.length}</span>

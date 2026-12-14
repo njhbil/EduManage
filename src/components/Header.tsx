@@ -3,11 +3,19 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { CaretRightIcon, ListIcon, MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
-import { mainNav } from "@/content/site";
+import { CaretDownIcon, CaretRightIcon, ListIcon, MagnifyingGlassIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
+import { fitur } from "@/content/fitur";
+import Apps from "./Apps";
 import { search, suggestions } from "@/lib/search";
 
-const links = [{ href: "/", label: "Beranda" }, ...mainNav];
+const utama = [
+  { href: "/", label: "Beranda" },
+  { href: "/materi", label: "Materi" },
+  { href: "/artikel", label: "Artikel" },
+  { href: "/referensi", label: "Referensi" },
+  { href: "/ujian", label: "Kuis" },
+];
+const lainnya = fitur.filter((f) => !utama.some((u) => u.href === f.href));
 
 export default function Header() {
   const path = usePathname();
@@ -54,11 +62,15 @@ export default function Header() {
             EduManage
           </Link>
           <nav className="nav" aria-label="Menu utama">
-            {links.map((n) => (
+            {utama.map((n) => (
               <Link key={n.href} href={n.href} aria-current={active(n.href)}>
                 {n.label}
               </Link>
             ))}
+            <button type="button" className={lainnya.some((f) => active(f.href)) ? "nav-more on" : "nav-more"} popoverTarget="lainnya">
+              Lainnya
+              <CaretDownIcon size={14} aria-hidden="true" />
+            </button>
           </nav>
           <div className="header-tools">
             <button type="button" className="icon-btn" onClick={openSearch} aria-label="Buka pencarian">
@@ -80,6 +92,17 @@ export default function Header() {
         </div>
       </header>
 
+      <div id="lainnya" popover="auto" className="pop">
+        {lainnya.map(({ href, Icon, warna, judul }) => (
+          <Link key={href} href={href} aria-current={active(href)} onClick={() => document.getElementById("lainnya")?.hidePopover()}>
+            <span className="pop-icon" style={{ background: warna }}>
+              <Icon size={18} weight="fill" aria-hidden="true" />
+            </span>
+            {judul}
+          </Link>
+        ))}
+      </div>
+
       <dialog ref={menuRef} className="sheet" aria-label="Menu" onClose={() => setMenuOpen(false)} onClick={closeOnBackdrop}>
         <div className="dialog-head">
           <h2 style={{ fontSize: "1.1rem", flex: 1 }}>Menu</h2>
@@ -87,18 +110,9 @@ export default function Header() {
             <XIcon size={18} aria-hidden="true" />
           </button>
         </div>
-        <ul className="dialog-body" style={{ listStyle: "none" }}>
-          {links.map((n) => (
-            <li key={n.href}>
-              <Link href={n.href} className="item" style={{ minHeight: 52, padding: "10px 12px", borderRadius: 12 }} onClick={() => menuRef.current?.close()} aria-current={active(n.href)}>
-                <span className="item-body">
-                  <strong>{n.label}</strong>
-                </span>
-                <CaretRightIcon className="chev" size={16} aria-hidden="true" />
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="dialog-body">
+          <Apps onPick={() => menuRef.current?.close()} />
+        </div>
       </dialog>
 
       <dialog ref={searchRef} className="search-dialog" aria-label="Pencarian" onClick={closeOnBackdrop}>

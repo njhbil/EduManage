@@ -7,7 +7,7 @@ export default function Page() {
   return (
     <>
       <PageHead title="Privasi">Penjelasan singkat tentang data yang dipakai website ini.</PageHead>
-      <div className="narrow prose">
+      <div className="narrow panel prose">
         <h2 style={{ marginTop: 0 }}>Tanpa akun</h2>
         <p>Kamu tidak perlu mendaftar untuk membaca materi atau memakai perangkat administrasi.</p>
         <h2>Disimpan di perangkatmu</h2>

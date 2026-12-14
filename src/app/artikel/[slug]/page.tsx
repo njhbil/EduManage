@@ -27,22 +27,21 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const related = [...others.filter((x) => x.topic === a.topic), ...others.filter((x) => x.topic !== a.topic)].slice(0, 3);
 
   return (
-    <article className="narrow" style={{ paddingTop: 28 }}>
+    <div className="wrap" style={{ paddingTop: 28 }}>
       <nav className="crumbs" aria-label="Remah roti">
         <Link href="/artikel">Artikel dan Berita</Link>
         <span aria-hidden="true">/</span>
         <span>{a.topic}</span>
       </nav>
-      <h1 style={{ fontSize: "clamp(1.9rem, 4vw, 2.7rem)" }}>{a.title}</h1>
-      <p className="muted" style={{ margin: "16px 0 28px" }}>
+      <h1>{a.title}</h1>
+      <p className="muted" style={{ margin: "10px 0 22px" }}>
         {a.kind} oleh {a.author} · Terbit {formatDate(a.date)} · {Math.max(1, Math.round(words / 200))} menit baca
       </p>
+      <div className="reader">
+      <article>
       {sampul && (
         <figure className="cover">
           <Image src={sampul.src} alt={sampul.alt} width={1280} height={720} priority sizes="(max-width: 760px) 100vw, 760px" />
-          <figcaption>
-            <Sumber g={sampul} />
-          </figcaption>
         </figure>
       )}
       <div className="prose">
@@ -67,10 +66,13 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           ))}
         </ul>
       </div>
+      {sampul && <Sumber g={sampul} />}
       <div className="row" style={{ marginTop: 24 }}>
         <CopyButton text={`${a.title}\n${site.url}/artikel/${a.slug}`} label="Salin tautan" />
       </div>
-      <h2 style={{ margin: "44px 0 16px", fontSize: "1.3rem" }}>Baca juga</h2>
+      </article>
+      <aside className="stack" aria-label="Baca juga">
+      <h2>Baca juga</h2>
       <ul className="group">
         {related.map((r) => (
           <li key={r.slug}>
@@ -83,6 +85,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </li>
         ))}
       </ul>
-    </article>
+      </aside>
+      </div>
+    </div>
   );
 }

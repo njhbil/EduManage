@@ -1,13 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  BooksIcon, BookOpenTextIcon, CaretRightIcon, EnvelopeSimpleIcon, ImagesIcon, ListChecksIcon,
-  MagnifyingGlassIcon, NewspaperIcon, NotePencilIcon, ScalesIcon,
-} from "@phosphor-icons/react/dist/ssr";
+import { CaretRightIcon, MagnifyingGlassIcon } from "@phosphor-icons/react/dist/ssr";
+import Apps from "@/components/Apps";
+import Edu from "@/components/Edu";
 import BelumAda from "@/components/BelumAda";
 import CobaSoal from "@/components/CobaSoal";
 import Lanjut from "@/components/Lanjut";
-import Sumber from "@/components/Sumber";
 import { artikelTerbaru } from "@/content/artikel";
 import { gambar, sampulArtikel } from "@/content/foto";
 import { foto } from "@/content/galeri";
@@ -15,16 +13,11 @@ import { materi } from "@/content/materi";
 import { formatDate, site, tampil } from "@/content/site";
 import { suggestions } from "@/lib/search";
 
-const fitur = [
-  { href: "/materi", Icon: BookOpenTextIcon, warna: "#2447a8", judul: "Materi" },
-  { href: "/artikel", Icon: NewspaperIcon, warna: "#c2410c", judul: "Artikel" },
-  { href: "/referensi", Icon: BooksIcon, warna: "#0f766e", judul: "Referensi" },
-  { href: "/kebijakan", Icon: ScalesIcon, warna: "#6d28d9", judul: "Kebijakan" },
-  { href: "/perangkat", Icon: NotePencilIcon, warna: "#15803d", judul: "Administrasi" },
-  { href: "/galeri", Icon: ImagesIcon, warna: "#be185d", judul: "Galeri" },
-  { href: "/ujian", Icon: ListChecksIcon, warna: "#a16207", judul: "Kuis" },
-  { href: "/glosarium", Icon: MagnifyingGlassIcon, warna: "#0369a1", judul: "Glosarium" },
-  { href: "/kontak", Icon: EnvelopeSimpleIcon, warna: "#4b5563", judul: "Kontak" },
+const sapaan = [
+  "Halo, aku Edu! Mau belajar apa hari ini?",
+  "Kumpulkan sembilan bintang, satu dari tiap materi.",
+  "Coba satu soal di bawah, yuk!",
+  "Hihi, geli! Sudah, kita belajar saja.",
 ];
 
 const pilihan = ["pengertian-manajemen-pendidikan", "perencanaan-pendidikan", "manajemen-peserta-didik"];
@@ -45,6 +38,7 @@ export default function Home() {
     <>
       <section className="wrap hero">
         <div className="hero-text">
+          <Edu kata={sapaan} />
           <h1>{site.title}</h1>
           <p>{site.description.replace("Website", "EduManage adalah website")}</p>
           <form className="search" action="/cari" role="search">
@@ -67,25 +61,11 @@ export default function Home() {
         </div>
         <figure className="hero-photo">
           <Image src={gambar.kelas.src} alt={gambar.kelas.alt} width={1280} height={853} priority sizes="(max-width: 900px) 100vw, 540px" />
-          <figcaption>
-            <Sumber g={gambar.kelas} />
-          </figcaption>
         </figure>
       </section>
 
       <nav className="wrap section" aria-label="Fitur EduManage">
-        <ul className="apps">
-          {fitur.map(({ href, Icon, warna, judul }) => (
-            <li key={href}>
-              <Link href={href} className="app">
-                <span className="app-icon" style={{ background: warna }}>
-                  <Icon size={30} weight="fill" aria-hidden="true" />
-                </span>
-                {judul}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <Apps />
         <Lanjut />
       </nav>
 
@@ -160,7 +140,10 @@ export default function Home() {
             </li>
           ))}
         </ul>
-        <p className="muted small">Foto ilustrasi dari Wikimedia Commons. Nama pemotret dan lisensi ada di halaman Galeri.</p>
+        <p className="muted small">Foto ilustrasi.{" "}
+          <Link href="/galeri#kredit" className="link">
+            Kredit foto
+          </Link></p>
       </section>
     </>
   );

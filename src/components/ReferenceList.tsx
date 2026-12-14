@@ -49,7 +49,7 @@ export default function ReferenceList() {
                 <span className="tag blue">{r.type}</span>
                 {r.openAccess && <span className="tag green">Bisa dibaca daring</span>}
               </div>
-              <h2 style={{ fontSize: "1.08rem" }}>{r.title}</h2>
+              <h2>{r.title}</h2>
               <p className="small muted">
                 {r.author}
                 {r.year ? `, ${r.year}` : ""}

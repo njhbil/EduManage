@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <>
       <PageHead title="Latihan Kuis">Uji pemahamanmu dari semua materi. Nilainya hanya tersimpan di perangkat ini.</PageHead>
-      <div className="wrap" style={{ maxWidth: 720 }}>
+      <div className="narrow">
         {tampil.materi ? <Exam /> : <BelumAda apa="Latihan kuis" />}
       </div>
     </>

@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <>
       <PageHead title="Perangkat Administrasi">Contoh format yang bisa diisi, dicetak, atau diunduh. Sesuaikan dengan aturan di lembaga masing-masing.</PageHead>
-      <div className="wrap" style={{ maxWidth: 800 }}>
+      <div className="narrow">
         {!tampil.perangkat && <BelumAda apa="Perangkat administrasi" />}
         <ul className="group" hidden={!tampil.perangkat}>
           {perangkat.map((p) => (

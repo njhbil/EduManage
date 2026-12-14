@@ -10,7 +10,7 @@ export default function Page() {
   return (
     <>
       <PageHead title="Artikel dan Berita">Tulisan dan kabar seputar dunia pendidikan dan cara mengelola lembaga pendidikan.</PageHead>
-      <div className="wrap" style={{ maxWidth: 1100 }}>
+      <div className="wrap">
         {tampil.artikel ? <ArticleList /> : <BelumAda apa="Artikel" />}
       </div>
     </>

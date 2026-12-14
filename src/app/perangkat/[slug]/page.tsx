@@ -24,7 +24,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <nav className="crumbs" aria-label="Remah roti">
           <Link href="/perangkat">Perangkat Administrasi</Link>
         </nav>
-        <h1 style={{ fontSize: "clamp(1.8rem, 4vw, 2.5rem)" }}>{tool.title}</h1>
+        <h1>{tool.title}</h1>
         <p className="muted" style={{ marginTop: 10 }}>
           {tool.summary}
         </p>

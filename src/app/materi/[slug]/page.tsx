@@ -51,8 +51,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </nav>
       <div className="reader">
         <article className="prose">
-          <h1 style={{ fontSize: "clamp(1.9rem, 4vw, 2.8rem)" }}>{m.title}</h1>
-          <p style={{ fontSize: "1.12rem", marginTop: 16 }}>{m.summary}</p>
+          <h1>{m.title}</h1>
+          <p className="lead">{m.summary}</p>
           <h2 id="tujuan">Tujuan pembelajaran</h2>
           <ol>
             {m.objectives.map((o) => (

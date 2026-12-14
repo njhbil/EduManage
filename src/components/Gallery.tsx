@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { XIcon } from "@phosphor-icons/react/dist/ssr";
+import { gambar } from "@/content/foto";
 import { foto, kategori, type Foto, type Kategori } from "@/content/galeri";
 import { formatDate } from "@/content/site";
 import Sumber from "./Sumber";
@@ -40,12 +41,24 @@ export default function Gallery() {
                   {f.category}
                   {f.date ? ` · ${formatDate(f.date)}` : ""}
                 </span>
-                <Sumber g={f} />
               </figcaption>
             </figure>
           </li>
         ))}
       </ul>
+
+      <details id="kredit" className="q kredit">
+        <summary>Kredit foto</summary>
+        <div>
+          <p className="small">Foto dari Wikimedia Commons, sebagian dipotong agar pas di halaman.</p>
+          {Object.values(gambar).map((g) => (
+            <div key={g.src}>
+              <span className="small">{g.alt}</span>
+              <Sumber g={g} />
+            </div>
+          ))}
+        </div>
+      </details>
 
       <dialog ref={dialog} className="lightbox" aria-label="Foto diperbesar" onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}>
         {open && (

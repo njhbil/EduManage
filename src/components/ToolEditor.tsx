@@ -39,7 +39,7 @@ export default function ToolEditor({ tool }: { tool: Perangkat }) {
   return (
     <div className="wrap editor">
       <form className="panel stack no-print" onSubmit={(e) => e.preventDefault()} aria-label="Isian dokumen">
-        <h2 style={{ fontSize: "1.2rem" }}>Isi dokumen</h2>
+        <h2>Isi dokumen</h2>
         <p className="muted small">Isian tersimpan otomatis di perangkat ini dan tidak dikirim ke mana pun.</p>
         {tool.fields.map((f) => (
           <label key={f.id} className="field">

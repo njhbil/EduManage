@@ -25,7 +25,7 @@ export default function Page() {
               <span className="tag blue">{k.level}</span>
               <span className="tag">{k.year}</span>
             </div>
-            <h2 style={{ fontSize: "1.2rem" }}>
+            <h2>
               {k.code}: {k.title}
             </h2>
             <p className="muted small">Diterbitkan oleh {k.issuer}</p>
