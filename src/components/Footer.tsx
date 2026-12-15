@@ -31,12 +31,12 @@ export default function Footer() {
               </Link>
             ))}
         </nav>
-        <nav aria-label="Kontak">
-          <strong>KONTAK</strong>
+        <nav aria-label="Tim">
+          <strong>{site.team.group.toUpperCase()}</strong>
+          {site.team.members.map((name) => (
+            <span key={name}>{name}</span>
+          ))}
           <Link href="/kontak">Kirim pertanyaan dan saran</Link>
-          <span>
-            {site.team.group}, {site.team.program}
-          </span>
         </nav>
       </div>
       <div className="wrap footer-end">
